@@ -1,0 +1,8 @@
+import redis
+
+POOL = redis.ConnectionPool(host='127.0.0.1', port=6379, password='1234', encoding='utf-8', max_connections=1000)
+
+
+def push_queue(value):
+    conn = redis.Redis(connection_pool=POOL)
+    conn.lpush("DAY21_TASK_QUEUE", value)
